@@ -16,10 +16,14 @@ import org.firstinspires.ftc.teamcode.utils.devices.OpServoEx
 
 abstract class TecDroidRobot(private val telemetry: Telemetry, private val hardwareMap: HardwareMap): Robot() {
 
+    private val allHubs: List<LynxModule> = hardwareMap.getAll(LynxModule::class.java)
     val pTelemetry: TelemetryManager    = PanelsTelemetry.telemetry
 
     init {
-        initBulkReadings()
+        for (hub in allHubs){
+            hub.bulkCachingMode = LynxModule.BulkCachingMode.MANUAL
+        }
+
         OpMotorEx.clearRegistry()
         OpServoEx.clearRegistry()
     }
@@ -44,11 +48,10 @@ abstract class TecDroidRobot(private val telemetry: Telemetry, private val hardw
 
     abstract fun getFollower(): Follower
 
-    private fun initBulkReadings() {
-        super.setBulkReading(hardwareMap, LynxModule.BulkCachingMode.MANUAL)
-    }
-
     override fun run() {
+        for (hub in allHubs) {
+            hub.clearBulkCache()
+        }
         CommandScheduler.getInstance().run()
         OpMotorEx.updateAll()
         OpServoEx.updateAll()

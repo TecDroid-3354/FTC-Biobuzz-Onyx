@@ -7,6 +7,7 @@ import com.seattlesolvers.solverslib.command.RunCommand
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx
 import com.seattlesolvers.solverslib.util.InterpLUT
 import com.seattlesolvers.solverslib.util.get
+import org.firstinspires.ftc.teamcode.utils.units.Angle
 import org.firstinspires.ftc.teamcode.utils.units.AngularVelocity
 import org.firstinspires.ftc.teamcode.utils.units.Distance
 
@@ -15,7 +16,6 @@ class Shooter (hardwareMap: HardwareMap) {
     private val shooterMotor1: MotorEx
     private val shooterMotor2: MotorEx
 
-    private val interpolation: InterpLUT
 
 
     init {
@@ -30,28 +30,14 @@ class Shooter (hardwareMap: HardwareMap) {
         shooterMotor2.setRunMode(ShooterConstants.configuration.shooterMotor2Mode)
         shooterMotor2.setZeroPowerBehavior(ShooterConstants.configuration.shooterMotor2ZeroBeheavior)
 
-        interpolation = InterpLUT()
 
-
-        interpolation.add(0.0,5.0)
-        interpolation.add(1.0,6.0)
-        interpolation.add(2.0,7.0)
-        interpolation.add(3.0,8.0)
-        interpolation.add(4.0,9.0)
-        interpolation.add(5.0,10.0)
-        interpolation.add(6.0,11.0)
-        interpolation.add(7.0,12.0)
-        interpolation.add(8.0,13.0)
-        interpolation.add(9.0,14.0)
-        interpolation.add(10.0,15.0)
-
-        interpolation.createLUT()
     }
 
-    fun shootWithLimelight (distance: Double) {
-        shooterMotor1.setVelocity(interpolation.get(distance))
-        shooterMotor2.setVelocity(interpolation.get(distance))
+    fun shoot () {
+        shooterMotor1.setVelocity(AngularVelocity.fromRpm(800.0).rpm)
+        shooterMotor2.setVelocity(AngularVelocity.fromRpm(800.0).rpm)
     }
+
 
     fun stopShooter() {
         shooterMotor1.set(0.0)
@@ -59,7 +45,8 @@ class Shooter (hardwareMap: HardwareMap) {
     }
 
     fun shootWithManualRpm () {
-        shooterMotor1.set(ShooterConstants.Tunables.manualRPM)
+        shooterMotor1.setVelocity(AngularVelocity.fromRpm(ShooterConstants.Tunables.manualRPM).rpm)
+        shooterMotor2.setVelocity(AngularVelocity.fromRpm(ShooterConstants.Tunables.manualRPM).rpm)
     }
 
     fun getShooterMotor1Velocity(): AngularVelocity {
@@ -71,15 +58,15 @@ class Shooter (hardwareMap: HardwareMap) {
     }
 
     fun getShooterVelocity(): AngularVelocity {
-        return AngularVelocity.fromRps(((shooterMotor1.velocity/28)+(shooterMotor2.velocity/28))/2)
+        return AngularVelocity.fromRpm(((getShooterMotor1Velocity().rps*60)+(getShooterMotor2Velocity().rps*60))/2)
     }
 
     fun stopShooterCMD(): Command {
         return InstantCommand({stopShooter()})
     }
 
-    fun shootWithLimelightCMD(distance: Double): Command {
-        return InstantCommand({shootWithLimelight(distance)})
+    fun shootCMD(): Command {
+        return InstantCommand({shoot()})
     }
 
     fun shootWithManualRpmCmd (): Command {

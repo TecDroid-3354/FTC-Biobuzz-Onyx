@@ -1,10 +1,11 @@
+/*
 package org.firstinspires.ftc.teamcode.subsystems.Pata
 
 import com.qualcomm.robotcore.hardware.HardwareMap
-import com.qualcomm.robotcore.hardware.Servo
 import com.seattlesolvers.solverslib.command.Command
 import com.seattlesolvers.solverslib.command.InstantCommand
 import com.seattlesolvers.solverslib.hardware.servos.ServoEx
+import org.firstinspires.ftc.teamcode.utils.units.Angle
 
 class Pata(hardwareMap: HardwareMap) {
 
@@ -17,8 +18,8 @@ class Pata(hardwareMap: HardwareMap) {
     }
 
     fun lowerPata () {
-        leftPataServo.set(90.0)
-        rightPataServo.set(90.0)
+        leftPataServo.set(Angle.fromDegrees(45.0).degrees)
+        rightPataServo.set(Angle.fromDegrees(45.0).degrees)
     }
 
     fun risePata () {
@@ -35,3 +36,5 @@ class Pata(hardwareMap: HardwareMap) {
     }
 
 }
+
+ */

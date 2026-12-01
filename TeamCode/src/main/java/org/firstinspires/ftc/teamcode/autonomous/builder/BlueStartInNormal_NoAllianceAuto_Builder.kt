@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.autonomous.builder
 
-import Hood
+//import org.firstinspires.ftc.teamcode.subsystems.Hood.Hood
 import com.seattlesolvers.solverslib.command.Command
 import com.seattlesolvers.solverslib.command.CommandOpMode
 import com.seattlesolvers.solverslib.command.SequentialCommandGroup
@@ -13,10 +13,8 @@ import org.firstinspires.ftc.teamcode.autonomous.paths.BlueStartInNormal_NoAllia
 import org.firstinspires.ftc.teamcode.subsystems.Feeder.Feeder
 import org.firstinspires.ftc.teamcode.subsystems.Indexer.Indexer
 import org.firstinspires.ftc.teamcode.subsystems.Intake.Intake
-import org.firstinspires.ftc.teamcode.subsystems.Pata.Pata
+//import org.firstinspires.ftc.teamcode.subsystems.Pata.Pata
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.Shooter
-import org.firstinspires.ftc.teamcode.subsystems.ShooterCover.ShooterCover
-import org.firstinspires.ftc.teamcode.subsystems.Vision.Limelight
 import org.firstinspires.ftc.teamcode.utils.Alliance
 
 /**
@@ -37,32 +35,26 @@ open class BlueStartInNormal_NoAllianceAuto_Builder(private var alliance: Allian
     private lateinit var robot: Robot
     private lateinit var paths: BlueStartInNormal_NoAllianceAuto
 
-    private lateinit var hood: Hood
-    private lateinit var vision: Limelight
-    private lateinit var shooterCover: ShooterCover
+    //private lateinit var hood: Hood
     private lateinit var feeder: Feeder
     private lateinit var indexer: Indexer
 
     private lateinit var shooter: Shooter
     private lateinit var intake: Intake
-    private lateinit var pata: Pata
+    //private lateinit var pata: Pata
     // Autonomous command declaration
     private lateinit var autonomousCommand: SequentialCommandGroup
 
 
     private fun shootSequence (): Command {
         return SequentialCommandGroup(
-            hood.moveHoodToPositionCMD(vision.getDistanceToGoal(robot.allianceForAprilTags).inches),
-            shooterCover.openShooterCoverCMD(),
-            shooter.shootWithLimelightCMD(vision.getDistanceToGoal(robot.allianceForAprilTags).inches),
+            shooter.shootCMD(),
             feeder.feedCMD(),
             indexer.enableIndexerCMD(),
             WaitCommand(1000),
             indexer.disableIndexerCMD(),
             feeder.stopFeedingCMD(),
             shooter.stopShooterCMD(),
-            shooterCover.closeShooterCoverCMD(),
-            hood.moveHoodDownPositionCMD(),
         )
     }
 
@@ -102,7 +94,7 @@ open class BlueStartInNormal_NoAllianceAuto_Builder(private var alliance: Allian
             robot.followPathCMD(paths.path5(),false,.9),
             robot.followPathCMD(paths.path5(),true,.9),
             shootSequence(),
-            pata.lowerPataCMD(),
+            //pata.lowerPataCMD(),
             startIntakingSequence(),
             robot.followPathCMD(paths.path6(),false,.9),
             robot.followPathCMD(paths.path7(),true,.9),
@@ -112,7 +104,7 @@ open class BlueStartInNormal_NoAllianceAuto_Builder(private var alliance: Allian
             robot.followPathCMD(paths.path11(),false,.9),
             robot.followPathCMD(paths.path12(),false,.9),
             robot.followPathCMD(paths.path13(),false,.9),
-            pata.risePataCMD(),
+            //pata.risePataCMD(),
             robot.followPathCMD(paths.path14(),false,.9),
             stopIntakingSequence(),
             robot.followPathCMD(paths.path15(),false,.9),

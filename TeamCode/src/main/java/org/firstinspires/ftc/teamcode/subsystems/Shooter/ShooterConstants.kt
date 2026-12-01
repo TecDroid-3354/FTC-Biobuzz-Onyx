@@ -15,24 +15,20 @@ object ShooterConstants {
 
     object configuration {
         val isShooterMotor1Inverted = false //Update later pls
-        val shooterMotor1Mode = Motor.RunMode.VelocityControl //Change mode to RawPower after testing
+        val shooterMotor1Mode = Motor.RunMode.VelocityControl
         val shooterMotor1ZeroBeheavior = Motor.ZeroPowerBehavior.FLOAT
         val isShooterMotor2Inverted = true //Update later pls
-        val shooterMotor2Mode = Motor.RunMode.VelocityControl //Change mode to RawPower after testing
+        val shooterMotor2Mode = Motor.RunMode.VelocityControl
         val shooterMotor2ZeroBeheavior = Motor.ZeroPowerBehavior.FLOAT
-    }
-
-    object Interpolation {
-
     }
 
     @Configurable
 
     object Tunables {
         @JvmField
-        var pidCoefficients = PIDCoefficients(1.0, 0.0, 0.0) //NEED TO UPDATE
+        var pidCoefficients = PIDCoefficients(-0.047, 0.0, 0.0) //NEED TO UPDATE
         @JvmField
-        var feedforward = SimpleMotorFeedforward(0.0,15.5) //NEED TO UPDATE
+        var feedforward = SimpleMotorFeedforward(0.0,0.8) //NEED TO UPDATE
         @JvmField
         var manualRPM = AngularVelocity.fromRpm(1000.0).rpm
     }
