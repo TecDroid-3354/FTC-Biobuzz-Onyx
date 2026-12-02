@@ -9,7 +9,7 @@ object FeederConstants {
     }
 
     object configuration {
-        val isFeederMotorInverted = true
+        val isFeederMotorInverted = false
         val feederMotorMode = Motor.RunMode.RawPower
         val feederMotorZeroBeheavior = Motor.ZeroPowerBehavior.FLOAT
     }
