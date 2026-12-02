@@ -8,23 +8,42 @@ import com.seattlesolvers.solverslib.hardware.motors.MotorEx
 
 class Indexer(hardwareMap: HardwareMap) {
 
-    private val leftIndServo : CRServoEx
+    //private val leftIndServo : CRServoEx
     private val rightIndServo : CRServoEx
 
 
     init {
-        leftIndServo = CRServoEx(hardwareMap, IndexerConstants.identification.leftIndServoId)
+        //leftIndServo = CRServoEx(hardwareMap, IndexerConstants.identification.leftIndServoId)
         rightIndServo = CRServoEx(hardwareMap, IndexerConstants.identification.rightIndServoId)
 
+<<<<<<< HEAD
+        //leftIndServo.setInverted(IndexerConstants.configuration.isLeftIndServoInverted)
+        //leftIndServo.setRunMode(IndexerConstants.configuration.leftIndServoMode)
+=======
         leftIndServo.setInverted(IndexerConstants.configuration.isLeftIndServoInverted)
         leftIndServo.setRunMode(IndexerConstants.configuration.leftIndServoMode)
         leftIndServo.setPIDF(IndexerConstants.configuration.PIDF)
+>>>>>>> 7546c714f919feeba77cba89745797a014bc1a03
 
         rightIndServo.setInverted(IndexerConstants.configuration.isRightIndServoInverted)
         rightIndServo.setRunMode(IndexerConstants.configuration.rightIndServoMode)
         rightIndServo.setPIDF(IndexerConstants.configuration.PIDF)
     }
 
+<<<<<<< HEAD
+    fun enableIndexer () {
+        //leftIndServo.set(1.0)
+        rightIndServo.set(1.0)
+    }
+
+    fun disableIndexer () {
+        //leftIndServo.set(0.0)
+        rightIndServo.set(0.0)
+    }
+
+    fun reverseIndexer () {
+        //leftIndServo.set(-1.0)
+=======
     private fun enableIndexer () {
         leftIndServo.set(1.0)
         rightIndServo.set(1.0)
@@ -37,6 +56,7 @@ class Indexer(hardwareMap: HardwareMap) {
 
     private fun reverseIndexer () {
         leftIndServo.set(-1.0)
+>>>>>>> 7546c714f919feeba77cba89745797a014bc1a03
         rightIndServo.set(-1.0)
     }
 

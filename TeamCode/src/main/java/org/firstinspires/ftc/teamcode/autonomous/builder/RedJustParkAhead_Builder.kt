@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.Robot
 import org.firstinspires.ftc.teamcode.autonomous.paths.RedJustParkAhead
 import org.firstinspires.ftc.teamcode.autonomous.paths.TestPath
 import org.firstinspires.ftc.teamcode.subsystems.Intake.Intake
-import org.firstinspires.ftc.teamcode.subsystems.Pata.Pata
+//import org.firstinspires.ftc.teamcode.subsystems.Pata.Pata
 import org.firstinspires.ftc.teamcode.subsystems.Shooter.Shooter
 import org.firstinspires.ftc.teamcode.utils.Alliance
 
@@ -35,7 +35,7 @@ open class RedJustParkAhead_Builder(private val alliance: Alliance): CommandOpMo
 
     private lateinit var shooter: Shooter
     private lateinit var intake: Intake
-    private lateinit var pata: Pata
+    //private lateinit var pata: Pata
     // Autonomous command declaration
     private lateinit var autonomousCommand: SequentialCommandGroup
 
