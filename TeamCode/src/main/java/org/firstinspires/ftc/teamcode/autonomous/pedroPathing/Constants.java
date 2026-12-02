@@ -18,6 +18,7 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.subsystems.mecanum.MecanumConstants;
+import org.firstinspires.ftc.teamcode.utils.autonomous.FastOtosLocalizer;
 import org.firstinspires.ftc.teamcode.utils.autonomous.PedroPathing;
 import org.firstinspires.ftc.teamcode.utils.units.Distance;
 import org.firstinspires.ftc.teamcode.utils.units.LinearVelocity;
@@ -37,7 +38,7 @@ public class Constants {
             Optional.of(DcMotorSimple.Direction.FORWARD),
             Optional.of(DcMotorSimple.Direction.REVERSE),
             Optional.of(MecanumConstants.Control.IS_BRAKE_MODE),
-            Optional.of(0.99)
+            Optional.of(MecanumConstants.Control.MOTOR_POWER_WRITE_THRESHOLD)
     );
 
     public static OTOSConfig localizerConfig = new OTOSConfig( c -> {
@@ -67,7 +68,7 @@ public class Constants {
 
     public static Follower createFollower(HardwareMap hardwareMap) {
         return new Follower(
-                new OTOSLocalizer(hardwareMap, localizerConfig),
+                new FastOtosLocalizer(hardwareMap, localizerConfig),
                 new Mecanum(hardwareMap, drivetrainConfig),
                 new Foresight(foresightConfig)
         );

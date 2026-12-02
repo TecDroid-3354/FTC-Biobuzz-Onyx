@@ -48,8 +48,15 @@ abstract class TecDroidRobot(private val telemetry: Telemetry, private val hardw
         super.setBulkReading(hardwareMap, LynxModule.BulkCachingMode.MANUAL)
     }
 
+    /** How long the command scheduler (every subsystem's periodic plus every command) took in the last loop. */
+    var lastSchedulerMs: Double = 0.0
+        private set
+
     override fun run() {
+        val schedulerStartNs: Long = System.nanoTime()
         CommandScheduler.getInstance().run()
+        lastSchedulerMs = (System.nanoTime() - schedulerStartNs) / 1e6
+
         OpMotorEx.updateAll()
         OpServoEx.updateAll()
         loopTeleOp()

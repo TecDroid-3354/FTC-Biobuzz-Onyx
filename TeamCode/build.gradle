@@ -64,4 +64,7 @@ dependencies {
 
     // Panels Dashboard
     implementation "com.bylazar:fullpanels:1.0.19"
+
+    // Unit tests (TeamCode/src/test). They run on the computer, without a robot.
+    testImplementation 'junit:junit:4.13.2'
 }

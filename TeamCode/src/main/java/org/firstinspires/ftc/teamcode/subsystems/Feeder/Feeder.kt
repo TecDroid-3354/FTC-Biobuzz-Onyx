@@ -22,7 +22,7 @@ class Feeder (hardwareMap: HardwareMap) {
     }
 
     fun remove () {
-        feederMotor.set(-1.0)
+        feederMotor.set(1.0)
     }
 
     fun stopFeeding () {
